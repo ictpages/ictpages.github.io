@@ -50,7 +50,7 @@ body {
 }
 
 /* ============================================================
-   CONTENT WRAP
+   CONTENT WRAP – wie Original
    ============================================================ */
 .content-wrap {
   width: 100%;
@@ -108,15 +108,16 @@ a {
 }
 
 /* ============================================================
-   VIDEO – volle Bildschirmbreite, kein Poster, kein Profilbild
+   VIDEO – randlos, bleibt an Originalposition, kein Abstand
+   zum nachfolgenden CEO-Block
    ============================================================ */
 .about-video {
   width: 100vw;
   max-width: 100vw;
-  margin: 0 calc(50% - 50vw);
-  background: #000;
-  /* Flex-Gap zum darauffolgenden CEO-Block aufheben */
+  margin-left: calc(-1 * (50vw - 50%));
+  margin-right: calc(-1 * (50vw - 50%));
   margin-bottom: -28px;
+  background: #000;
 }
 .about-video video {
   width: 100%;
@@ -128,7 +129,7 @@ a {
 }
 
 /* ============================================================
-   SERVICES
+   SERVICES – wie Original
    ============================================================ */
 .services-grid {
   width: min(100%, 1000px);
@@ -216,7 +217,7 @@ a {
 }
 
 /* ============================================================
-   MEDIA QUERIES
+   MEDIA QUERIES – wie Original
    ============================================================ */
 
 @media (max-width: 600px) {
