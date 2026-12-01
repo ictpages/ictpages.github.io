@@ -12,13 +12,13 @@
 <link rel="icon" href="https://ict.pages.dev/favicon.ico">
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="ict.pages.dev">
+<meta property="og:title" content="ict.pages.dev | About">
 <meta property="og:description" content="ICT | Information &amp; Communications Technology">
 <meta property="og:url" content="https://ict.pages.dev/">
 <meta property="og:image" content="https://ict.pages.dev/ictpages-og.png">
 <!-- Twitter -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="ict.pages.dev">
+<meta name="twitter:title" content="ict.pages.dev | About">
 <meta name="twitter:description" content="ICT | Information &amp; Communications Technology">
 <meta name="twitter:image" content="https://ict.pages.dev/ictpages-og.png">
 <style>
@@ -48,6 +48,10 @@ body {
   z-index: -1;
   pointer-events: none;
 }
+
+/* ============================================================
+   CONTENT WRAP – wie Original
+   ============================================================ */
 .content-wrap {
   width: 100%;
   min-height: 100vh;
@@ -58,6 +62,12 @@ body {
   gap: 28px;
   text-align: center;
 }
+
+/* unterer Container: weniger Abstand zum Video */
+.content-wrap.lower {
+  padding-top: 8px;
+}
+
 header,
 main,
 footer {
@@ -75,8 +85,7 @@ h2,
   font-size: 4.2rem;
   font-weight: 700;
 }
-h3
-   {
+h3 {
   font-size: 2rem;
   font-weight: 700;
 }
@@ -105,49 +114,24 @@ a {
 }
 
 /* ============================================================
-   MOBILE – exakt wie im Original (max-width: 600px)
+   VIDEO – volle Bildschirmbreite, außerhalb des Flex-Containers
    ============================================================ */
-@media (max-width: 600px) {
-  h1,
-  h2,
-  .ict-label {
-    font-size: 2.8rem;
-  }
-
-  p {
-    font-size: 1.1rem;
-  }
-
-  .logo {
-    width: 170px;
-  }
-
-  .content-wrap {
-    padding: 32px 16px 50px;
-    gap: 22px;
-  }
-
-  .service-card summary {
-    padding: 18px 52px 18px 52px;
-    font-size: 1.3rem;
-  }
-
-  .service-content {
-    padding: 0 44px 24px;
-  }
-
-  .service-item strong {
-    font-size: 1.35rem;
-  }
-
-  .service-item span {
-    font-size: 1.2rem;
-    line-height: 1.55;
-  }
+.about-video {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #000;
+}
+.about-video video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
 }
 
-
-
+/* ============================================================
+   SERVICES – wie Original
+   ============================================================ */
 .services-grid {
   width: min(100%, 1000px);
   display: flex;
@@ -233,10 +217,32 @@ a {
   padding: 0;
 }
 
+/* ============================================================
+   MEDIA QUERIES – wie Original
+   ============================================================ */
+
 @media (max-width: 600px) {
+  h1,
+  h2,
+  .ict-label {
+    font-size: 2.8rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+
+  .logo {
+    width: 170px;
+  }
+
   .content-wrap {
     padding: 32px 16px 50px;
     gap: 22px;
+  }
+
+  .content-wrap.lower {
+    padding-top: 6px;
   }
 
   .service-card summary {
@@ -257,7 +263,6 @@ a {
     line-height: 1.55;
   }
 }
-
 
 @media (min-width: 601px) {
   h1,
@@ -306,6 +311,8 @@ a {
 <body>
 
 <canvas id="starfield" aria-hidden="true" width="1920" height="877"></canvas>
+
+<!-- OBEN: header + about + services -->
 <div class="content-wrap">
   <header>
     <h1>
@@ -313,9 +320,9 @@ a {
     </h1>
   </header>
   <main>
-<h2>About</h2><br>
+    <h2>About</h2><br>
 
-<!-- SERVICES -->
+    <!-- SERVICES -->
     <div class="services-grid">
       <details class="service-card">
         <summary>Idea &amp; Foundation</summary>
@@ -376,7 +383,6 @@ a {
           </div>
         </div>
       </details>
-
       <details class="service-card">
         <summary>Marketing &amp; Outreach</summary>
         <div class="service-content">
@@ -398,7 +404,6 @@ a {
           </div>
         </div>
       </details>
-
       <details class="service-card">
         <summary>Operations &amp; People</summary>
         <div class="service-content">
@@ -419,21 +424,34 @@ a {
             <span>Hiring, contracts, payroll, expense tracking, tax preparation, standard operating procedures (SOPs), and automated billing with Stripe or PayPal.</span>
           </div>
         </div>
-      </details>    
+      </details>
     </div>
-    <br><br>
-    <img src="/JanKlein.png" alt="Jan Klein" width="350" height="350">
-    <br>
-    <h3><strong>Jan Klein | CEO</strong></h3>
-    <h3><strong><a href="https://www.w3.org/community/aikr/wiki/User:Janklein" target="_blank">W3C</a> | <a href="https://appdev.ai.studio/" target="_blank">App Dev</a></strong></h3>
-    <h3><strong><a href="https://github.com/jankleininfo" target="_blank">GitHub</a> | <a href="https://g.dev/janklein"  target="_blank">Google</a></strong></h3>
-    <h3><strong><a href="https://www.google.com/maps/contrib/115348126580355216879/" target="_blank">Google Contributions</a></strong></h3>
-        <h3><strong><a href="https://g.page/r/CbKsxqxGTPjREBI/"  target="_blank">Google Maps</a></strong></h3>
-<h2>
-  <a href="tel:+31684725830" aria-label="Call ict.pages.dev">CALL</a>
-  <span aria-hidden="true"> | </span>
-  <a href="mailto:ict.pages.dev@gmail.com" aria-label="Email ict.pages.dev">MAIL</a>
-</h2>
+  </main>
+</div>
+
+<!-- VIDEO – volle Bildschirmbreite, außerhalb des Flex-Containers -->
+<div class="about-video">
+  <video id="about-video"
+         aria-label="ICT Showreel"
+         playsinline autoplay muted loop controls preload="auto">
+    <source src="https://ict.pages.dev/ictpagesdev.mp4" type="video/mp4">
+    Dein Browser unterstützt kein HTML5-Video.
+  </video>
+</div>
+
+<!-- UNTEN: Jan Klein + Links + CALL/MAIL + Footer -->
+<div class="content-wrap lower">
+  <main>
+    <h3>Jan Klein | CEO</h3>
+    <h3><a href="https://www.w3.org/community/aikr/wiki/User:Janklein" target="_blank">W3C</a> | <a href="https://appdev.ai.studio/" target="_blank">App Dev</a></h3>
+    <h3><a href="https://github.com/jankleininfo" target="_blank">GitHub</a> | <a href="https://g.dev/janklein" target="_blank">Google</a></h3>
+    <h3><a href="https://www.google.com/maps/contrib/115348126580355216879/" target="_blank">Google Contributions</a></h3>
+    <h3><a href="https://g.page/r/CbKsxqxGTPjREBI/" target="_blank">Google Maps</a></h3>
+    <h2>
+      <a href="tel:+31684725830" aria-label="Call ict.pages.dev">CALL</a>
+      <span aria-hidden="true"> | </span>
+      <a href="mailto:ict.pages.dev@gmail.com" aria-label="Email ict.pages.dev">MAIL</a>
+    </h2>
   </main>
   <footer>
     <h2><a href="/">Home</a></h2>
@@ -442,6 +460,7 @@ a {
     <p>© 2026 ict.pages.dev</p>
   </footer>
 </div>
+
 <script>
 (() => {
   'use strict';
@@ -457,6 +476,7 @@ a {
   let centerY = 0;
   let stars = [];
   let animationFrame = 0;
+  let running = !document.hidden;
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;
@@ -507,6 +527,7 @@ a {
     }
   }
   function animate() {
+    if (!running) return;
     ctx.fillStyle = '#000';
     ctx.fillRect(0, 0, width, height);
     const maxDistance = Math.max(width, height) * 0.75;
@@ -536,13 +557,22 @@ a {
     resizeTimer = setTimeout(() => {
       cancelAnimationFrame(animationFrame);
       resize();
-      if (!reducedMotion) {
+      if (running && !reducedMotion) {
         animate();
       }
     }, 100);
   }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    cancelAnimationFrame(animationFrame);
+    if (running && !reducedMotion) {
+      animate();
+    }
+  });
+
   resize();
-  if (!reducedMotion) {
+  if (running && !reducedMotion) {
     animate();
   }
   document.querySelectorAll('.service-card').forEach(card => {
@@ -556,5 +586,19 @@ a {
 
 })();
 </script>
+<script>
+/* Autoplay-Fallback */
+(() => {
+  const v = document.getElementById('about-video');
+  if (!v) return;
+  const p = v.play();
+  if (p && p.catch) {
+    p.catch(() => {});
+  }
+})();
+</script>
+<!-- Cloudflare Pages Analytics – TOKEN BITTE PRÜFEN -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f0fad37f6981445808ee202f3c400"}'></script>
+<!-- Cloudflare Pages Analytics -->
 </body>
 </html>
