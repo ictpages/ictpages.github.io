@@ -108,15 +108,12 @@ a {
 }
 
 /* ============================================================
-   VIDEO – randlos, bleibt an Originalposition, kein Abstand
-   zum nachfolgenden CEO-Block
+   VIDEO – volle Bildschirmbreite, außerhalb des Flex-Containers
    ============================================================ */
 .about-video {
-  width: 100vw;
-  max-width: 100vw;
-  margin-left: calc(-1 * (50vw - 50%));
-  margin-right: calc(-1 * (50vw - 50%));
-  margin-bottom: -28px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   background: #000;
 }
 .about-video video {
@@ -240,10 +237,6 @@ a {
     gap: 22px;
   }
 
-  .about-video {
-    margin-bottom: -22px;
-  }
-
   .service-card summary {
     padding: 18px 52px 18px 52px;
     font-size: 1.3rem;
@@ -310,6 +303,8 @@ a {
 <body>
 
 <canvas id="starfield" aria-hidden="true" width="1920" height="877"></canvas>
+
+<!-- OBEN: header + about + services -->
 <div class="content-wrap">
   <header>
     <h1>
@@ -423,18 +418,22 @@ a {
         </div>
       </details>
     </div>
-    <br><br>
+  </main>
+</div>
 
-    <!-- VIDEO – autoplay, kein Poster, kein Profilbild -->
-    <div class="about-video">
-      <video id="about-video"
-             aria-label="ICT Showreel"
-             playsinline autoplay muted loop controls preload="auto">
-        <source src="https://ict.pages.dev/ictpagesdev.mp4" type="video/mp4">
-        Dein Browser unterstützt kein HTML5-Video.
-      </video>
-    </div>
+<!-- VIDEO – volle Bildschirmbreite, außerhalb des Flex-Containers -->
+<div class="about-video">
+  <video id="about-video"
+         aria-label="ICT Showreel"
+         playsinline autoplay muted loop controls preload="auto">
+    <source src="https://ict.pages.dev/ictpagesdev.mp4" type="video/mp4">
+    Dein Browser unterstützt kein HTML5-Video.
+  </video>
+</div>
 
+<!-- UNTEN: Jan Klein + Links + CALL/MAIL + Footer -->
+<div class="content-wrap">
+  <main>
     <h3>Jan Klein | CEO</h3>
     <h3><a href="https://www.w3.org/community/aikr/wiki/User:Janklein" target="_blank">W3C</a> | <a href="https://appdev.ai.studio/" target="_blank">App Dev</a></h3>
     <h3><a href="https://github.com/jankleininfo" target="_blank">GitHub</a> | <a href="https://g.dev/janklein" target="_blank">Google</a></h3>
@@ -453,6 +452,7 @@ a {
     <p>© 2026 ict.pages.dev</p>
   </footer>
 </div>
+
 <script>
 (() => {
   'use strict';
