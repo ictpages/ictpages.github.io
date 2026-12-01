@@ -50,7 +50,7 @@ body {
 }
 
 /* ============================================================
-   CONTENT WRAP
+   CONTENT WRAP – einmal definiert (Base + Mobile ergänzt)
    ============================================================ */
 .content-wrap {
   width: 100%;
@@ -108,7 +108,7 @@ a {
 }
 
 /* ============================================================
-   VIDEO – volle Bildschirmbreite
+   VIDEO – volle Bildschirmbreite, kein Poster, kein Profilbild
    ============================================================ */
 .about-video {
   width: 100vw;
@@ -123,38 +123,7 @@ a {
   object-fit: contain;
   display: block;
   background: #000;
-  cursor: pointer;
 }
-
-/* ============================================================
-   CONTROLS UNTER DEM VIDEO – nur Play/Pause
-   ============================================================ */
-.video-controls {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 14px 0 0;
-}
-#playpause-btn {
-  border: none;
-  background: rgba(0,0,0,.55);
-  color: #fff;
-  cursor: pointer;
-  border-radius: 50%;
-  width: 48px;
-  height: 48px;
-  font-size: 1.2rem;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  backdrop-filter: blur(4px);
-  transition: background .2s, transform .15s;
-  -webkit-tap-highlight-color: transparent;
-}
-#playpause-btn:hover { background: rgba(255,255,255,.2); }
-#playpause-btn:active { transform: scale(.92); }
-#playpause-btn:focus-visible { outline: 2px solid #6688ff; outline-offset: 3px; }
 
 /* ============================================================
    SERVICES
@@ -247,6 +216,8 @@ a {
 /* ============================================================
    MEDIA QUERIES
    ============================================================ */
+
+/* Mobile (max-width 600px) */
 @media (max-width: 600px) {
   h1,
   h2,
@@ -284,14 +255,9 @@ a {
     font-size: 1.2rem;
     line-height: 1.55;
   }
-
-  #playpause-btn {
-    width: 44px;
-    height: 44px;
-    font-size: 1.1rem;
-  }
 }
 
+/* Tablet+ (min-width 601px) */
 @media (min-width: 601px) {
   h1,
   h2,
@@ -309,6 +275,7 @@ a {
   }
 }
 
+/* Desktop (min-width 1024px, min-height 600px) */
 @media (min-width: 1024px) and (min-height: 600px) {
   h1,
   h2,
@@ -456,20 +423,17 @@ a {
     </div>
     <br><br>
 
-    <!-- VIDEO – autoplay, stumm, loop -->
+    <!-- VIDEO – autoplay, kein Poster, kein Profilbild -->
     <div class="about-video">
       <video id="about-video"
              aria-label="ICT Showreel"
-             playsinline autoplay muted loop preload="auto">
+             playsinline autoplay muted loop controls preload="auto">
         <source src="https://ict.pages.dev/ictpagesdev.mp4" type="video/mp4">
         Dein Browser unterstützt kein HTML5-Video.
       </video>
     </div>
 
-    <!-- Controls unter dem Video: nur Play/Pause -->
-    <div class="video-controls">
-      <button id="playpause-btn" type="button" aria-label="Pause">⏸</button>
-    </div>
+    <br>
     <h3><strong>Jan Klein | CEO</strong></h3>
     <h3><strong><a href="https://www.w3.org/community/aikr/wiki/User:Janklein" target="_blank">W3C</a> | <a href="https://appdev.ai.studio/" target="_blank">App Dev</a></strong></h3>
     <h3><strong><a href="https://github.com/jankleininfo" target="_blank">GitHub</a> | <a href="https://g.dev/janklein"  target="_blank">Google</a></strong></h3>
@@ -489,7 +453,6 @@ a {
   </footer>
 </div>
 <script>
-/* ---------- Starfield ---------- */
 (() => {
   'use strict';
   const canvas = document.getElementById('starfield');
@@ -591,6 +554,7 @@ a {
     }, 100);
   }, { passive: true });
 
+  // Starfield pausiert, wenn Tab im Hintergrund ist
   document.addEventListener('visibilitychange', () => {
     running = !document.hidden;
     cancelAnimationFrame(animationFrame);
@@ -613,35 +577,22 @@ a {
   });
 
 })();
-
-/* ---------- Video: nur Play/Pause ---------- */
+</script>
+<script>
+/* Autoplay-Fallback: versucht zu starten, falls Browser es doch blockiert */
 (() => {
   const v = document.getElementById('about-video');
-  const btn = document.getElementById('playpause-btn');
-  if (!v || !btn) return;
-
-  function update() {
-    btn.textContent = v.paused ? '▶' : '⏸';
-    btn.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
-  }
-
-  btn.addEventListener('click', () => {
-    if (v.paused) v.play(); else v.pause();
-  });
-
-  v.addEventListener('click', () => {
-    if (v.paused) v.play(); else v.pause();
-  });
-
-  v.addEventListener('play', update);
-  v.addEventListener('pause', update);
-
+  if (!v) return;
   const p = v.play();
-  if (p && p.catch) p.catch(() => update());
-  update();
+  if (p && p.catch) {
+    p.catch(() => {
+      /* Autoplay blockiert (z. B. iOS Low Power Mode / Energiesparmodus)
+         -> controls sind sichtbar, Nutzer kann Play drücken. */
+    });
+  }
 })();
 </script>
-<!-- Cloudflare Pages Analytics – TOKEN BITTE PRÜFEN -->
+<!-- Cloudflare Pages Analytics – TOKEN BITTE PRÜFEN (siehe Hinweis unten) -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f0fad37f6981445808ee202f3c400"}'></script>
 <!-- Cloudflare Pages Analytics --></body>
 </html>
