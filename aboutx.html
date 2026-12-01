@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>ict.pages.dev | About</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="ict.pages.dev | ICT | Information &amp; Communications Technology">
+<meta name="robots" content="index, follow">
+<meta name="author" content="ict.pages.dev">
+<link rel="canonical" href="https://ict.pages.dev/">
+<link rel="icon" href="https://ict.pages.dev/favicon.ico">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ict.pages.dev | About">
+<meta property="og:description" content="ICT | Information &amp; Communications Technology">
+<meta property="og:url" content="https://ict.pages.dev/">
+<meta property="og:image" content="https://ict.pages.dev/ictpages-og.png">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ict.pages.dev | About">
+<meta name="twitter:description" content="ICT | Information &amp; Communications Technology">
+<meta name="twitter:image" content="https://ict.pages.dev/ictpages-og.png">
+<style>
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  line-height: 1.2;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================================================
+   CONTENT WRAP
+   ============================================================ */
+.content-wrap {
+  width: 100%;
+  min-height: 100vh;
+  padding: 50px 24px 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2,
+.ict-label {
+  font-size: 4.2rem;
+  font-weight: 700;
+}
+h3 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+h1 {
+  line-height: 1.1;
+}
+h2 {
+  line-height: 1.1;
+}
+p {
+  font-size: 1.4rem;
+}
+a {
+  color: #6688ff;
+  text-decoration: none;
+}
+.logo {
+  display: block;
+  width: 240px;
+  height: auto;
+  margin: 0 auto;
+}
+.ict-label {
+  color: #fff;
+  line-height: 1.1;
+}
+
+/* ============================================================
+   VIDEO – volle Bildschirmbreite
+   ============================================================ */
+.about-video {
+  width: 100vw;
+  max-width: 100vw;
+  margin: 0 calc(50% - 50vw);   /* bricht aus dem content-wrap-Padding aus */
+  background: #000;
+}
+.about-video video {
+  width: 100%;
+  height: auto;
+  max-height: 100dvh;
+  object-fit: contain;
+  display: block;
+  background: #000;
+  cursor: pointer;
+}
+
+/* ============================================================
+   CONTROLS UNTER DEM VIDEO – nur Play/Pause
+   ============================================================ */
+.video-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 0 0;
+}
+#playpause-btn {
+  border: none;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 1.2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+  transition: background .2s, transform .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+#playpause-btn:hover { background: rgba(255,255,255,.2); }
+#playpause-btn:active { transform: scale(.92); }
+#playpause-btn:focus-visible { outline: 2px solid #6688ff; outline-offset: 3px; }
+
+/* ============================================================
+   SERVICES
+   ============================================================ */
+.services-grid {
+  width: min(100%, 1000px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.service-card {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.55);
+  overflow: hidden;
+}
+
+.service-card summary {
+  display: block;
+  width: 100%;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding: 20px 58px 20px 58px;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+}
+
+.service-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.service-card summary::after {
+  content: "+";
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.8em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.service-card[open] summary::after {
+  content: "−";
+}
+
+.service-content {
+  display: block;
+  width: 100%;
+  padding: 0 58px 30px;
+  text-align: center;
+}
+
+.service-item {
+  padding-top: 24px;
+  text-align: center;
+}
+
+.service-item strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  line-height: 1.3;
+  font-weight: 700;
+  text-align: center;
+}
+
+.service-item span {
+  display: block;
+  font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.service-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   MEDIA QUERIES
+   ============================================================ */
+@media (max-width: 600px) {
+  h1,
+  h2,
+  .ict-label {
+    font-size: 2.8rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+
+  .logo {
+    width: 170px;
+  }
+
+  .content-wrap {
+    padding: 32px 16px 50px;
+    gap: 22px;
+  }
+
+  .service-card summary {
+    padding: 18px 52px 18px 52px;
+    font-size: 1.3rem;
+  }
+
+  .service-content {
+    padding: 0 44px 24px;
+  }
+
+  .service-item strong {
+    font-size: 1.35rem;
+  }
+
+  .service-item span {
+    font-size: 1.2rem;
+    line-height: 1.55;
+  }
+
+  #playpause-btn {
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (min-width: 601px) {
+  h1,
+  h2,
+  .ict-label {
+    font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+  }
+
+  p {
+    font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+  }
+
+  .logo {
+    width: clamp(140px, 18vh, 220px);
+    height: auto;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 600px) {
+  h1,
+  h2,
+  .ict-label {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+  }
+
+  h2 {
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+  }
+
+  p {
+    font-size: clamp(0.85rem, 1vw, 1.1rem);
+  }
+
+  .logo {
+    width: clamp(180px, 24vh, 260px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #starfield {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="starfield" aria-hidden="true" width="1920" height="877"></canvas>
+<div class="content-wrap">
+  <header>
+    <h1>
+      <a href="https://ict.pages.dev/" aria-label="ict.pages.dev home">ict.pages.dev</a>
+    </h1>
+  </header>
+  <main>
+<h2>About</h2><br>
+
+<!-- SERVICES -->
+    <div class="services-grid">
+      <details class="service-card">
+        <summary>Idea &amp; Foundation</summary>
+        <div class="service-content">
+          <div class="service-item">
+            <strong>Corporate Identity</strong>
+            <span>Consistent brand guidelines covering logo usage, colors, typography, and tone of voice.</span>
+          </div>
+          <div class="service-item">
+            <strong>Webdesign &amp; Custom Websites</strong>
+            <span>Responsive, high-converting websites and bespoke web designs engineered for speed, mobile optimization, and accessibility.</span>
+          </div>
+          <div class="service-item">
+            <strong>Accessibility (WCAG compliance)</strong>
+            <span>Alt text, readable fonts, keyboard navigation, and contrast checks, embedded into brand and design from day one.</span>
+          </div>
+          <div class="service-item">
+            <strong>Legal, Compliance &amp; Insurance</strong>
+            <span>Privacy policy, terms of service, GDPR/CCPA readiness documents, and tailored business liability coverage to protect your operations.</span>
+          </div>
+        </div>
+      </details>
+      <details class="service-card">
+        <summary>Brand &amp; Content</summary>
+        <div class="service-content">
+          <div class="service-item">
+            <strong>Digital asset management (DAM)</strong>
+            <span>Central library for all brand assets, including logos, photos, videos, animations, and brand files.</span>
+          </div>
+          <div class="service-item">
+            <strong>SEO (Search Engine Optimization)</strong>
+            <span>On-page, off-page, and technical SEO to improve organic search rankings and generate ongoing organic traffic.</span>
+          </div>
+          <div class="service-item">
+            <strong>Landing page &amp; funnel optimization</strong>
+            <span>A/B testing and conversion rate optimization (CRO) for continuous lead generation and maximum ROI.</span>
+          </div>
+        </div>
+      </details>
+      <details class="service-card">
+        <summary>Digital Platforms</summary>
+        <div class="service-content">
+          <div class="service-item">
+            <strong>OnlineShops &amp; E-Commerce Systems</strong>
+            <span>Scalable online stores, seamless shopping cart experience, payment gateway integrations, and multi-currency checkout solutions.</span>
+          </div>
+          <div class="service-item">
+            <strong>Delivery Sites &amp; Order Portals</strong>
+            <span>On-demand ordering systems, real-time dispatch tracking, and localized customer delivery platforms.</span>
+          </div>
+          <div class="service-item">
+            <strong>Vendor &amp; Marketplace Platforms</strong>
+            <span>Multi-vendor marketplaces, supplier portals, sub-merchant management, and automated commission distribution engines.</span>
+          </div>
+          <div class="service-item">
+            <strong>Email marketing automation</strong>
+            <span>Segmentation, abandoned cart recovery flows, lead nurture sequences, and newsletter campaigns.</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card">
+        <summary>Marketing &amp; Outreach</summary>
+        <div class="service-content">
+          <div class="service-item">
+            <strong>SMO &amp; Online Reputation Management</strong>
+            <span>Social media Optimization, content scheduling, hashtag strategy, engagement tactics, plus monitoring reviews on Google, Yelp, and other platforms, and managing feedback.</span>
+          </div>
+          <div class="service-item">
+            <strong>Influencer &amp; micro-creator partnerships</strong>
+            <span>Manage outreach, contracts, campaign briefs, and track performance of creator collaborations.</span>
+          </div>
+          <div class="service-item">
+            <strong>Podcast or webinar production</strong>
+            <span>Produce, edit, publish, and repurpose audio/video content into short viral clips for SEO and social media.</span>
+          </div>
+          <div class="service-item">
+            <strong>Ai Research &amp; Development</strong>
+            <span>Exploring automation, predictive analytics, machine learning, and intelligent chatbots for FAQs and lead qualification.</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="service-card">
+        <summary>Operations &amp; People</summary>
+        <div class="service-content">
+          <div class="service-item">
+            <strong>Customer Relationship Management (CRM)</strong>
+            <span>Track leads, sales pipeline, client interactions, and automated follow-ups in one centralized tool.</span>
+          </div>
+          <div class="service-item">
+            <strong>Customer support &amp; ticketing system</strong>
+            <span>Live chat, email ticket management, and a searchable self-service knowledge base for customer queries.</span>
+          </div>
+          <div class="service-item">
+            <strong>Project management</strong>
+            <span>Task tracking, team collaboration, workflow management using tools like Asana, Trello, or Jira, plus Zoom, Slack, Teams, and calendar coordination for remote or hybrid teams.</span>
+          </div>
+          <div class="service-item">
+            <strong>HR basics, Accounting &amp; Billing</strong>
+            <span>Hiring, contracts, payroll, expense tracking, tax preparation, standard operating procedures (SOPs), and automated billing with Stripe or PayPal.</span>
+          </div>
+        </div>
+      </details>    
+    </div>
+    <br><br>
+
+    <!-- VIDEO – autoplay, stumm, loop -->
+    <div class="about-video">
+      <video id="about-video"
+             aria-label="ICT Showreel"
+             playsinline autoplay muted loop preload="auto">
+        <source src="https://ict.pages.dev/ictpagesdev.mp4" type="video/mp4">
+        Dein Browser unterstützt kein HTML5-Video.
+      </video>
+    </div>
+
+    <!-- Controls unter dem Video: nur Play/Pause -->
+    <div class="video-controls">
+      <button id="playpause-btn" type="button" aria-label="Pause">⏸</button>
+    </div>
+    <h3><strong>Jan Klein | CEO</strong></h3>
+    <h3><strong><a href="https://www.w3.org/community/aikr/wiki/User:Janklein" target="_blank">W3C</a> | <a href="https://appdev.ai.studio/" target="_blank">App Dev</a></strong></h3>
+    <h3><strong><a href="https://github.com/jankleininfo" target="_blank">GitHub</a> | <a href="https://g.dev/janklein"  target="_blank">Google</a></strong></h3>
+    <h3><strong><a href="https://www.google.com/maps/contrib/115348126580355216879/" target="_blank">Google Contributions</a></strong></h3>
+        <h3><strong><a href="https://g.page/r/CbKsxqxGTPjREBI/"  target="_blank">Google Maps</a></strong></h3>
+<h2>
+  <a href="tel:+31684725830" aria-label="Call ict.pages.dev">CALL</a>
+  <span aria-hidden="true"> | </span>
+  <a href="mailto:ict.pages.dev@gmail.com" aria-label="Email ict.pages.dev">MAIL</a>
+</h2>
+  </main>
+  <footer>
+    <h2><a href="/">Home</a></h2>
+    <br>
+    <p><strong><a href="/legal">Legal</a> | <a href="/privacy">Privacy</a></strong></p>
+    <p>© 2026 ict.pages.dev</p>
+  </footer>
+</div>
+<script>
+/* ---------- Starfield ---------- */
+(() => {
+  'use strict';
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d', {
+    alpha: false,
+    desynchronized: true
+  });
+  if (!ctx) return;
+  let width = 0;
+  let height = 0;
+  let centerX = 0;
+  let centerY = 0;
+  let stars = [];
+  let animationFrame = 0;
+  let running = !document.hidden;
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+  const MAX_DEPTH = 1;
+  function createStar(randomDepth = true) {
+    return {
+      angle: Math.random() * Math.PI * 2,
+      z: randomDepth ? Math.random() : 0,
+      speed: 0.0008 + Math.random() * 0.0018,
+      brightness: 0.4 + Math.random() * 0.6
+    };
+  }
+  function initializeStars() {
+    const density = Math.floor((width * height) / 5000);
+    const count = Math.min(Math.max(density, 150), 800);
+    stars = Array.from(
+      { length: count },
+      () => createStar(true)
+    );
+  }
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    centerX = width / 2;
+    centerY = height / 2;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initializeStars();
+    if (reducedMotion) {
+      drawStatic();
+    }
+  }
+  function drawStatic() {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, width, height);
+    for (const star of stars) {
+      const eased = star.z * star.z;
+      const distance = eased * Math.max(width, height) * 0.75;
+      const x = centerX + Math.cos(star.angle) * distance;
+      const y = centerY + Math.sin(star.angle) * distance;
+      const size = 0.4 + eased * 2.2;
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${star.brightness})`;
+      ctx.fill();
+    }
+  }
+  function animate() {
+    if (!running) return;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, width, height);
+    const maxDistance = Math.max(width, height) * 0.75;
+    for (let i = 0; i < stars.length; i++) {
+      const star = stars[i];
+      star.z += star.speed;
+      if (star.z >= MAX_DEPTH) {
+        stars[i] = createStar(false);
+        continue;
+      }
+      const eased = star.z * star.z;
+      const distance = eased * maxDistance;
+      const x = centerX + Math.cos(star.angle) * distance;
+      const y = centerY + Math.sin(star.angle) * distance;
+      const size = 0.4 + eased * 2.2;
+      const alpha = star.brightness * Math.min(1, eased * 1.5);
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fill();
+    }
+    animationFrame = requestAnimationFrame(animate);
+  }
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      cancelAnimationFrame(animationFrame);
+      resize();
+      if (running && !reducedMotion) {
+        animate();
+      }
+    }, 100);
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    cancelAnimationFrame(animationFrame);
+    if (running && !reducedMotion) {
+      animate();
+    }
+  });
+
+  resize();
+  if (running && !reducedMotion) {
+    animate();
+  }
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('toggle', () => {
+      if (!card.open) return;
+      document.querySelectorAll('.service-card').forEach(other => {
+        if (other !== card) other.open = false;
+      });
+    });
+  });
+
+})();
+
+/* ---------- Video: nur Play/Pause ---------- */
+(() => {
+  const v = document.getElementById('about-video');
+  const btn = document.getElementById('playpause-btn');
+  if (!v || !btn) return;
+
+  function update() {
+    btn.textContent = v.paused ? '▶' : '⏸';
+    btn.setAttribute('aria-label', v.paused ? 'Play' : 'Pause');
+  }
+
+  btn.addEventListener('click', () => {
+    if (v.paused) v.play(); else v.pause();
+  });
+
+  v.addEventListener('click', () => {
+    if (v.paused) v.play(); else v.pause();
+  });
+
+  v.addEventListener('play', update);
+  v.addEventListener('pause', update);
+
+  const p = v.play();
+  if (p && p.catch) p.catch(() => update());
+  update();
+})();
+</script>
+<!-- Cloudflare Pages Analytics – TOKEN BITTE PRÜFEN -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f0fad37f6981445808ee202f3c400"}'></script>
+<!-- Cloudflare Pages Analytics --></body>
+</html>
