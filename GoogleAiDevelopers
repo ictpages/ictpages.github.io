@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>ict.pages.dev | Google Ai Developers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="ict.pages.dev | Google Ai Developers | ICT | Information &amp; Communications Technology">
+<meta name="robots" content="index, follow">
+<meta name="author" content="ict.pages.dev | Google Ai Developers">
+<link rel="canonical" href="https://ict.pages.dev/">
+<link rel="icon" href="https://ict.pages.dev/favicon.ico">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="ict.pages.dev | Google Ai Developers">
+<meta property="og:description" content="Google Ai Developers | ICT | Information &amp; Communications Technology">
+<meta property="og:url" content="https://ict.pages.dev/">
+<meta property="og:image" content="https://ict.pages.dev/ictpages-og.png">
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ict.pages.dev | Google Ai Developers">
+<meta name="twitter:description" content="Google Ai Developers | ICT | Information &amp; Communications Technology">
+<meta name="twitter:image" content="https://ict.pages.dev/ictpages-og.png">
+<style>
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: #000;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  line-height: 1.2;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#starfield {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ============================================================
+   CONTENT WRAP – wie Original
+   ============================================================ */
+.content-wrap {
+  width: 100%;
+  min-height: 100vh;
+  padding: 50px 24px 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  text-align: center;
+}
+
+/* unterer Container: weniger Abstand zum Video */
+.content-wrap.lower {
+  padding-top: 8px;
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1,
+h2,
+.ict-label {
+  font-size: 4.2rem;
+  font-weight: 700;
+}
+h3 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+h1 {
+  line-height: 1.1;
+}
+h2 {
+  line-height: 1.1;
+}
+p {
+  font-size: 1.4rem;
+}
+a {
+  color: #6688ff;
+  text-decoration: none;
+}
+.logo {
+  display: block;
+  width: 240px;
+  height: auto;
+  margin: 0 auto;
+}
+.ict-label {
+  color: #fff;
+  line-height: 1.1;
+}
+
+/* ============================================================
+   VIDEO – volle Bildschirmbreite, außerhalb des Flex-Containers
+   ============================================================ */
+.about-video {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: #000;
+}
+.about-video video {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #000;
+}
+
+/* ============================================================
+   SERVICES – wie Original
+   ============================================================ */
+.services-grid {
+  width: min(100%, 1000px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.service-card {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.55);
+  overflow: hidden;
+}
+
+.service-card summary {
+  display: block;
+  width: 100%;
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  padding: 20px 58px 20px 58px;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  line-height: 1.25;
+  font-weight: 700;
+  text-align: center;
+}
+
+.service-card summary::-webkit-details-marker {
+  display: none;
+}
+
+.service-card summary::after {
+  content: "+";
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.8em;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.service-card[open] summary::after {
+  content: "−";
+}
+
+.service-content {
+  display: block;
+  width: 100%;
+  padding: 0 58px 30px;
+  text-align: center;
+}
+
+.service-item {
+  padding-top: 24px;
+  text-align: center;
+}
+
+.service-item strong {
+  display: block;
+  margin-bottom: 10px;
+  font-size: clamp(1.25rem, 2.2vw, 1.7rem);
+  line-height: 1.3;
+  font-weight: 700;
+  text-align: center;
+}
+
+.service-item span {
+  display: block;
+  font-size: clamp(1.08rem, 1.8vw, 1.35rem);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.service-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   MEDIA QUERIES – wie Original
+   ============================================================ */
+
+@media (max-width: 600px) {
+  h1,
+  h2,
+  .ict-label {
+    font-size: 2.8rem;
+  }
+
+  p {
+    font-size: 1.1rem;
+  }
+
+  .logo {
+    width: 170px;
+  }
+
+  .content-wrap {
+    padding: 32px 16px 50px;
+    gap: 22px;
+  }
+
+  .content-wrap.lower {
+    padding-top: 6px;
+  }
+
+  .service-card summary {
+    padding: 18px 52px 18px 52px;
+    font-size: 1.3rem;
+  }
+
+  .service-content {
+    padding: 0 44px 24px;
+  }
+
+  .service-item strong {
+    font-size: 1.35rem;
+  }
+
+  .service-item span {
+    font-size: 1.2rem;
+    line-height: 1.55;
+  }
+}
+
+@media (min-width: 601px) {
+  h1,
+  h2,
+  .ict-label {
+    font-size: clamp(1.8rem, 4.2vw, 2.6rem);
+  }
+
+  p {
+    font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+  }
+
+  .logo {
+    width: clamp(140px, 18vh, 220px);
+    height: auto;
+  }
+}
+
+@media (min-width: 1024px) and (min-height: 600px) {
+  h1,
+  h2,
+  .ict-label {
+    font-size: clamp(2rem, 3vw, 2.8rem);
+  }
+
+  h2 {
+    font-size: clamp(1.4rem, 2.2vw, 2rem);
+  }
+
+  p {
+    font-size: clamp(0.85rem, 1vw, 1.1rem);
+  }
+
+  .logo {
+    width: clamp(180px, 24vh, 260px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #starfield {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="starfield" aria-hidden="true" width="1920" height="877"></canvas>
+
+<!-- OBEN: header + about + services -->
+<div class="content-wrap">
+  <header>
+    <h1>
+      <a href="https://ict.pages.dev/" aria-label="ict.pages.dev home">ict.pages.dev</a>
+    </h1>
+  </header>
+  <main>
+    <h2>Google Ai Developers</h2><br>
+    <h2>Google Ai Developers | We are UpDating! Visit Us Again Soon!
+    <h2>
+      <a href="tel:+31684725830" aria-label="Call ict.pages.dev">CALL</a>
+      <span aria-hidden="true"> | </span>
+      <a href="mailto:ict.pages.dev@gmail.com" aria-label="Email ict.pages.dev">MAIL</a>
+    </h2>
+  </main>
+  <footer>
+    <h2><a href="/">Home</a></h2>
+    <br>
+    <p><strong><a href="/legal">Legal</a> | <a href="/privacy">Privacy</a></strong></p>
+    <p>© 2026 ict.pages.dev</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const canvas = document.getElementById('starfield');
+  const ctx = canvas.getContext('2d', {
+    alpha: false,
+    desynchronized: true
+  });
+  if (!ctx) return;
+  let width = 0;
+  let height = 0;
+  let centerX = 0;
+  let centerY = 0;
+  let stars = [];
+  let animationFrame = 0;
+  let running = !document.hidden;
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+  const MAX_DEPTH = 1;
+  function createStar(randomDepth = true) {
+    return {
+      angle: Math.random() * Math.PI * 2,
+      z: randomDepth ? Math.random() : 0,
+      speed: 0.0008 + Math.random() * 0.0018,
+      brightness: 0.4 + Math.random() * 0.6
+    };
+  }
+  function initializeStars() {
+    const density = Math.floor((width * height) / 5000);
+    const count = Math.min(Math.max(density, 150), 800);
+    stars = Array.from(
+      { length: count },
+      () => createStar(true)
+    );
+  }
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    centerX = width / 2;
+    centerY = height / 2;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    initializeStars();
+    if (reducedMotion) {
+      drawStatic();
+    }
+  }
+  function drawStatic() {
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, width, height);
+    for (const star of stars) {
+      const eased = star.z * star.z;
+      const distance = eased * Math.max(width, height) * 0.75;
+      const x = centerX + Math.cos(star.angle) * distance;
+      const y = centerY + Math.sin(star.angle) * distance;
+      const size = 0.4 + eased * 2.2;
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${star.brightness})`;
+      ctx.fill();
+    }
+  }
+  function animate() {
+    if (!running) return;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, width, height);
+    const maxDistance = Math.max(width, height) * 0.75;
+    for (let i = 0; i < stars.length; i++) {
+      const star = stars[i];
+      star.z += star.speed;
+      if (star.z >= MAX_DEPTH) {
+        stars[i] = createStar(false);
+        continue;
+      }
+      const eased = star.z * star.z;
+      const distance = eased * maxDistance;
+      const x = centerX + Math.cos(star.angle) * distance;
+      const y = centerY + Math.sin(star.angle) * distance;
+      const size = 0.4 + eased * 2.2;
+      const alpha = star.brightness * Math.min(1, eased * 1.5);
+      ctx.beginPath();
+      ctx.arc(x, y, size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      ctx.fill();
+    }
+    animationFrame = requestAnimationFrame(animate);
+  }
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      cancelAnimationFrame(animationFrame);
+      resize();
+      if (running && !reducedMotion) {
+        animate();
+      }
+    }, 100);
+  }, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    cancelAnimationFrame(animationFrame);
+    if (running && !reducedMotion) {
+      animate();
+    }
+  });
+
+  resize();
+  if (running && !reducedMotion) {
+    animate();
+  }
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('toggle', () => {
+      if (!card.open) return;
+      document.querySelectorAll('.service-card').forEach(other => {
+        if (other !== card) other.open = false;
+      });
+    });
+  });
+
+})();
+</script>
+<script>
+/* Autoplay-Fallback */
+(() => {
+  const v = document.getElementById('about-video');
+  if (!v) return;
+  const p = v.play();
+  if (p && p.catch) {
+    p.catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
